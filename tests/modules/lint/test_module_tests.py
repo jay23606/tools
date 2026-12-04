@@ -283,7 +283,7 @@ class TestModuleTests(TestModules):
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo "" | gzip > ${prefix}.txt.gz
-    echo "" | gzip > ${prefix}.vcf.gz
+    echo | gzip > ${prefix}.vcf.gz
     echo "" | gzip > ${prefix}.bam.gz
     touch ${prefix}.txt
     """
@@ -308,14 +308,14 @@ class TestModuleTests(TestModules):
         main_nf = self.bpipe_test_module_path / "main.nf"
         original_content = main_nf.read_text()
 
-        # Replace the existing stub block with one that has both valid and invalid gzip patterns
+        # Include both supported empty-output forms and an invalid non-empty gzip pattern.
         import re
 
         new_stub = '''    stub:
     def prefix = task.ext.prefix ?: "${meta.id}"
     """
     echo "" | gzip > ${prefix}.txt.gz
-    echo | gzip > ${prefix}.vcf.gz
+    echo "stub" | gzip > ${prefix}.vcf.gz
     echo "" | gzip > ${prefix}.bam.gz
     touch ${prefix}.txt
     """
